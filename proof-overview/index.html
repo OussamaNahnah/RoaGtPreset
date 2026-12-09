@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preset proof checks</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf3fa; color: #172945; font: 15px/1.45 system-ui, sans-serif; }
+    main { max-width: 1220px; margin: auto; padding: clamp(12px, 3vw, 30px); }
+    h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+    h2 { margin: 16px 0 6px; font-size: 1.05rem; }
+    p { margin: 4px 0; }
+    header p { color: #475569; }
+    .results { border: 1px solid #d5e0ed; border-radius: 10px; overflow: hidden; background: white; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 6px 10px; text-align: left; vertical-align: top; }
+    thead { background: #f7faff; }
+    tbody tr { border-top: 1px solid #e1e9f4; }
+    tbody td, tbody p { font-size: 0.875rem; }
+    tbody td p { margin: 0; }
+    .pass { color: #166534; }
+    .fail { color: #9f1239; }
+    .pending, .preset-meta, .region-path { color: #475569; }
+    .preset-meta { display: block; font-size: 0.78rem; font-weight: normal; }
+    .region-path { overflow-wrap: anywhere; }
+    .empty { padding: 8px 10px; }
+    @media (max-width: 660px) {
+      table, tbody { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 5px 8px; }
+      tbody tr:first-child { border-top: 0; }
+      tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+      th, td { padding: 3px 4px; }
+      td::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 650; color: #475569; }
+      td:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+  <script defer src="../config/presets_data.js"></script>
+  <script defer src="../config/master-grid.js"></script>
+  <script defer src="proof-overview.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Preset proof checks</h1>
+      <p>Structural checks for all preset executions using solid transitions. Thickness <var>k</var> and base-grid simulations are outside these results.</p>
+    </header>
+    <section aria-labelledby="passing-title">
+      <h2 id="passing-title">Pass all structural checks</h2>
+      <div class="results" id="passing-results"></div>
+    </section>
+    <section aria-labelledby="failing-title">
+      <h2 id="failing-title">Have failed structural checks</h2>
+      <div class="results" id="failing-results"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preset automata</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edf3fa; color: #172945; font: 15px/1.45 system-ui, sans-serif; }
+    main { max-width: 1480px; margin: auto; padding: clamp(12px, 3vw, 32px); }
+    h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+    header p { margin: 4px 0 12px; color: #475569; }
+    article { margin: 12px 0; border: 1px solid #d5e0ed; border-radius: 12px; background: #fff; overflow: hidden; }
+    .execution { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; padding: 8px 12px; background: #f7faff; border-bottom: 1px solid #d5e0ed; }
+    h2 { margin: 0; font-size: 1rem; }
+    .execution span { color: #475569; font-size: 0.85rem; }
+    .verdict { border-radius: 999px; padding: 2px 8px; font-size: 0.8rem; }
+    .pass { color: #166534; }
+    .fail { color: #9f1239; }
+    .verdict.pass { background: #e4f6e8; }
+    .verdict.fail { background: #fce7ef; }
+    .checks { display: flex; flex-wrap: wrap; gap: 2px 14px; padding: 5px 12px 0; margin: 0; list-style: none; font-size: 0.8rem; color: #475569; }
+    .graphs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+    .graph-note { margin: 4px 8px 8px; color: #475569; font-size: 0.8rem; }
+    figure { min-width: 0; margin: 0; background: #f7faff; border: 1px solid #e1e9f4; border-radius: 8px; }
+    figcaption { padding: 5px 8px 0; font-weight: 650; }
+    .viewport { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    .stage { --proof-node-size: 32px; width: min(100%, 360px); aspect-ratio: 1; position: relative; margin: auto; }
+    .stage:not(.proof-single-goal)::before { content: ''; position: absolute; inset: 14%; border: 1px dashed #cbd9ea; border-radius: 50%; }
+    .stage canvas, .stage ol { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; }
+    .proof-goal-node { position: absolute; transform: translate(-50%, -50%); width: var(--proof-node-size); height: var(--proof-node-size); display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; }
+    .proof-goal-node .proof-goal-marker { position: absolute; inset: 0; border: 1px solid; }
+    .proof-goal-node span:last-child { position: relative; }
+    .proof-goal-node .proof-center { border-radius: 50%; border-color: #527cb2; background: #e7f0ff; }
+    .proof-goal-node .proof-wall { transform: rotate(45deg) scale(0.82); border-radius: 4px; border-color: #a96a25; background: #fff1dc; }
+    .proof-goal-node .proof-corner { border-radius: 4px; border-color: #438778; background: #ddf5ed; }
+    @media (max-width: 1100px) {
+      .graphs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .graphs { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 6px; }
+      .execution { justify-content: flex-start; }
+      .execution h2 { flex-basis: 100%; }
+      .stage { --proof-node-size: 28px; }
+    }
+  </style>
+  <script defer src="../config/presets_data.js"></script>
+  <script defer src="../config/master-grid.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Preset automata</h1>
+      <p>Execution configurations loaded from presets.</p>
+    </header>
+    <div id="executions"></div>
+  </main>
+</body>
+</html>
