@@ -2236,6 +2236,12 @@ const exec_2r_3c_v1_16 = {
       "wall": [null, null]
     },
     {
+      "initial_positions": [["F", -1, 0], ["L", 0, 0]],
+      "targets": [[4, [["F", 0, 0], ["R", -1, 0]], [], []]],
+      "boundary": [-2, 3, -2, 2],
+      "wall": [2, null]
+    },
+    {
       "initial_positions": [["R", 0, 0], ["F", -1, 0]],
       "targets": [[1, [["R", 1, 0], ["F", 0, 0]], [], []]],
       "boundary": [-2, 2, -1, 1],
@@ -2243,7 +2249,7 @@ const exec_2r_3c_v1_16 = {
     },
     {
       "initial_positions": [["F", -2, 0], ["R", -1, 0]],
-      "targets": [[4, [["F", -1, 1], ["L", -2, 1]], [], [["R", 0, 0], ["F", -1, 0]]]],
+      "targets": [[4, [["F", -1, 1], ["L", -2, 1]], [], []]],
       "boundary": [-3, 2, -1, 2],
       "wall": [1, null]
     },
